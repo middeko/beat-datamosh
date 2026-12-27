@@ -36,6 +36,8 @@ li{padding-left:.3em;margin:.25rem 0}
 .links{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;margin-top:1.6rem}
 .fine{font-size:.95rem;color:var(--vein);margin-top:1.4rem;max-width:34rem}
 .fine button{padding:0}
+.fine summary{cursor:pointer;width:max-content;list-style:none}
+.fine summary::-webkit-details-marker{display:none}
 :focus-visible{outline:3px solid var(--bruise);outline-offset:3px}
 .ask{position:fixed;inset:auto 0 0 0;background:var(--bruise);color:var(--bone);padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center}
 .ask[hidden]{display:none}
@@ -76,7 +78,7 @@ li{padding-left:.3em;margin:.25rem 0}
 <a id="spotify" href="https://open.spotify.com/track/5wqYh09OdgJXqqejeXaqPo">Play SAMEWAY on Spotify</a>
 </p>
 <p class="fine">Made by <a href="https://www.instagram.com/middeko/">middeko</a>. The song is NEVERLETYOUGO, co prod kiiliiiin. Footage from Dysphoria, a short film by <a href="https://www.instagram.com/viszol.00/">viszol.00</a>.</p>
-<p class="fine" id="privacy" hidden>This page uses a Meta pixel to count visits and downloads from ads. <button type="button" id="off">Turn it off</button></p>
+<details class="fine" id="privacy" hidden><summary>Privacy</summary>A Meta pixel counts visits and downloads here. <button type="button" id="off">Turn it off</button></details>
 </div>
 </main>
 <div class="ask" id="ask" hidden role="region" aria-label="Tracking choice">
