@@ -20,6 +20,7 @@ main{display:grid;min-height:100svh}
 .screen video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:pointer}
 .text{padding:.75rem 1.25rem 3rem;max-width:38rem}
 .hint+.hint{margin-left:1.2rem}
+.hint[hidden]{display:none}
 .hint{font:inherit;font-size:1rem;color:var(--vein);background:none;border:0;padding:.4rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}
 h1{font:400 clamp(2rem,8.4vw,2.6rem)/1.02 "Redaction 50",Georgia,serif;letter-spacing:-.015em;margin:1.1rem 0 .7rem;text-wrap:balance}
 .lead{max-width:30rem}
@@ -52,10 +53,10 @@ li{padding-left:.3em;margin:.25rem 0}
 <main>
 <div class="screen">
 <video id="film" poster="a/film.jpg" muted loop autoplay playsinline preload="auto" aria-label="NEVERLETYOUGO by middeko, datamoshed with this tool"></video>
-<audio id="song" src="a/song.m4a" loop preload="none"></audio>
+<audio id="song" src="a/song.m4a" loop preload="auto"></audio>
 </div>
 <div class="text">
-<button class="hint" id="sound" type="button">Play it with sound</button> <button class="hint" id="pause" type="button">Pause</button>
+<button class="hint" id="sound" type="button">Tap anywhere for sound</button> <button class="hint" id="pause" type="button">Pause</button> <a class="hint" id="donate" href="#" hidden>Donate if you want to</a>
 <h1>i made a free datamosh tool for any video editing software</h1>
 <p class="lead">Drag any video onto it and it finds the beat, or type your bpm. It matches the footage to the song.</p>
 <div class="get" id="get">
@@ -83,6 +84,7 @@ li{padding-left:.3em;margin:.25rem 0}
 <button type="button" id="yes">Yes, count me</button><button type="button" id="no">No</button>
 </div>
 <script>
+const DONATE = ""; // Ko-fi or similar. The link shows up once this is filled in
 const PIXEL_ID = "2256510078608415";
 const $ = (id) => document.getElementById(id);
 const film = $("film"), song = $("song"), sound = $("sound"), LOOP = 32.4324;
@@ -96,7 +98,16 @@ const roll = () => { if (!stopped && film.paused) film.play().catch(() => {}); }
 roll(); film.addEventListener("canplay", roll); addEventListener("pageshow", roll);
 for (const e of ["touchstart", "pointerdown", "scroll", "keydown"]) addEventListener(e, roll, { passive: true, once: true }); // low power phones only allow it after a touch
 const stop = $("pause");
-stop.onclick = () => { stopped = !stopped; if (stopped) { film.pause(); song.pause(); } else roll(); stop.textContent = stopped ? "Play" : "Pause"; };
+const label = () => { stop.textContent = stopped ? "Play" : "Pause"; sound.textContent = !started ? "Tap anywhere for sound" : song.muted ? "Turn the sound on" : "Mute"; };
+/* Sound starts by itself wherever the browser allows it. Most phones only allow it after a tap, so there any tap starts it. */
+let started = false, trying = false;
+const begin = () => {
+  if (started || trying) return; trying = true;
+  song.play().then(() => { started = true; stopped = false; song.currentTime = 0; film.currentTime = 0; roll(); label(); track("Song"); }).catch(() => {}).then(() => { trying = false; });
+};
+const tap = (e) => { if (!started && !(e.target.closest && e.target.closest("a, button"))) begin(); };
+for (const e of ["click", "touchend", "keydown"]) addEventListener(e, tap);
+stop.onclick = () => { stopped = !stopped; if (stopped) { film.pause(); song.pause(); } else { roll(); if (started) song.play().catch(() => {}); } label(); };
 const follow = () => {
   if (song.paused || film.seeking || film.readyState < 2) return;
   let off = song.currentTime % LOOP - film.currentTime; if (off > LOOP / 2) off -= LOOP; if (off < -LOOP / 2) off += LOOP;
@@ -104,13 +115,10 @@ const follow = () => {
   else film.playbackRate = Math.abs(off) > .03 ? 1 + Math.max(-.08, Math.min(.08, off)) : 1;
 };
 setInterval(follow, 400);
-const listen = () => {
-  if (song.paused) { stopped = false; stop.textContent = "Pause"; song.currentTime = 0; film.currentTime = 0; song.play().then(() => film.play()).catch(() => {}); track("Song"); }
-  else { song.pause(); film.playbackRate = 1; }
-};
-song.onplay = song.onpause = () => { sound.textContent = song.paused ? "Play it with sound" : "Turn the sound off"; };
-document.addEventListener("visibilitychange", () => { if (!document.hidden) roll(); });
-sound.onclick = film.onclick = listen;
+sound.onclick = () => { if (!started) return begin(); song.muted = !song.muted; label(); };
+film.onclick = () => { if (started) sound.onclick(); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) song.pause(); else { roll(); if (started && !stopped) song.play().catch(() => {}); } });
+if (DONATE) { $("donate").href = DONATE; $("donate").hidden = false; $("donate").addEventListener("click", () => track("Donate")); }
 
 /* phones can't run it, so sending the link comes first there */
 const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
@@ -147,6 +155,7 @@ if (PIXEL_ID) {
 $("download").addEventListener("click", () => { track("Download"); $("said").textContent = "Downloading. Open it and drop a video in."; });
 $("github").addEventListener("click", () => track("GitHub"));
 $("spotify").addEventListener("click", () => track("Spotify"));
+begin();
 </script>
 </body>
 </html>
