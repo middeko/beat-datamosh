@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>beat-datamosh, a free datamosh tool</title>
+<meta name="description" content="Drag any video onto it, type your bpm, and it matches the footage to the beat. Free, for any video editing software.">
+<meta property="og:title" content="beat-datamosh">
+<meta property="og:description" content="A free datamosh tool for any video editing software.">
+<meta property="og:image" content="https://middeko.github.io/beat-datamosh/a/poster.jpg">
+<meta name="theme-color" content="#cbc9d6">
+<style>
+@font-face{font-family:"Redaction 50";src:url(a/redaction-50-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction 10";src:url(a/redaction-10-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--plastic:#cbc9d6;--bruise:#2d1a3f;--lip:#c1081a;--bone:#f3f1f6;--vein:#5f4b74}
+*{box-sizing:border-box;margin:0}
+body{background:var(--plastic);color:var(--bruise);font:400 1.125rem/1.5 "Redaction 10",Georgia,serif;-webkit-text-size-adjust:100%}
+main{display:grid;min-height:100svh}
+.screen{background:#000;line-height:0}
+.screen video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:pointer}
+.text{padding:.75rem 1.25rem 3rem;max-width:38rem}
+.hint{font:inherit;font-size:1rem;color:var(--vein);background:none;border:0;padding:.4rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}
+h1{font:400 clamp(2rem,8.4vw,2.6rem)/1.02 "Redaction 50",Georgia,serif;letter-spacing:-.015em;margin:1.1rem 0 .7rem;text-wrap:balance}
+.lead{max-width:30rem}
+.get{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin:1.4rem 0 .6rem}
+.main{display:inline-block;background:var(--lip);color:#fff;font:inherit;font-size:1.25rem;line-height:1.2;padding:.95rem 1.4rem 1rem;border:0;border-radius:0;text-decoration:none;cursor:pointer}
+.main:hover{background:#98000f}
+.other,.links a,.fine a,.fine button{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;font:inherit;background:none;border:0;padding:.4rem 0;text-decoration-line:underline;cursor:pointer}
+.said{min-height:1.5em;color:var(--vein)}
+h2{font:400 1.5rem/1.2 "Redaction 50",Georgia,serif;margin:1.6rem 0 .5rem}
+ol{padding-left:1.3em}
+li{padding-left:.3em;margin:.25rem 0}
+.note{margin-top:.8rem;max-width:32rem}
+.links{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;margin-top:1.6rem}
+.fine{font-size:.95rem;color:var(--vein);margin-top:1.4rem;max-width:34rem}
+.fine button{padding:0}
+:focus-visible{outline:3px solid var(--bruise);outline-offset:3px}
+.ask{position:fixed;inset:auto 0 0 0;background:var(--bruise);color:var(--bone);padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center}
+.ask[hidden]{display:none}
+.ask p{flex:1 1 16rem}
+.ask button{font:inherit;color:var(--bruise);background:var(--bone);border:0;padding:.6rem 1.1rem;cursor:pointer}
+@media (min-width:820px){
+ main{grid-template-columns:minmax(0,56vw) minmax(0,1fr)}
+ .screen{height:100svh;position:sticky;top:0;display:grid;align-items:center}
+ .text{padding:clamp(2rem,9vh,6rem) clamp(2rem,5vw,5rem) 3rem;max-width:46rem}
+ h1{font-size:clamp(2.2rem,3.5vw,3.6rem)}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="screen">
+<video id="film" poster="a/film.jpg" muted loop autoplay playsinline preload="auto" aria-label="NEVERLETYOUGO by middeko, datamoshed with this tool"></video>
+<audio id="song" src="a/song.m4a" loop preload="none"></audio>
+</div>
+<div class="text">
+<button class="hint" id="sound" type="button">Play it with sound</button>
+<h1>i made a free datamosh tool for any video editing software</h1>
+<p class="lead">Drag any video onto it and it finds the beat, or type your bpm. It matches the footage to the song.</p>
+<div class="get" id="get">
+<a class="main" id="download" href="https://github.com/middeko/beat-datamosh/raw/main/Datamosh.exe">Download for Windows</a>
+<button class="other" id="send" type="button">Send it to my computer</button>
+</div>
+<p class="said" id="said" role="status"></p>
+<h2>How to use it</h2>
+<ol>
+<li>Open Datamosh and drop a video in. It finds the beat and the drop.</li>
+<li>Pick how it melts and move the sliders.</li>
+<li>Pick a folder and export. You get a normal mp4 for any editor.</li>
+</ol>
+<p class="note">The first time, it downloads about 114 MB that it needs to run. If Windows says it protected your PC, click More info, then Run anyway. It says that because the app isn't signed.</p>
+<p class="links">
+<a id="github" href="https://github.com/middeko/beat-datamosh">Read the code on GitHub</a>
+<a id="spotify" href="https://open.spotify.com/track/5wqYh09OdgJXqqejeXaqPo">Play SAMEWAY on Spotify</a>
+</p>
+<p class="fine">Made by <a href="https://www.instagram.com/middeko/">middeko</a>. The song is NEVERLETYOUGO, co prod kiiliiiin. Footage from Dysphoria, a short film by <a href="https://www.instagram.com/viszol.00/">viszol.00</a>.</p>
+<p class="fine" id="privacy" hidden>This page uses a Meta pixel to count visits and downloads from ads. <button type="button" id="off">Turn it off</button></p>
+</div>
+</main>
+<div class="ask" id="ask" hidden role="region" aria-label="Tracking choice">
+<p>Can this page use a Meta pixel to count visits and downloads from ads?</p>
+<button type="button" id="yes">Yes, count me</button><button type="button" id="no">No</button>
+</div>
+<script>
+const PIXEL_ID = "2256510078608415";
+const $ = (id) => document.getElementById(id);
+const film = $("film"), song = $("song"), sound = $("sound"), LOOP = 32.4324;
+
+/* The picture is one 32 second loop, the exact file, never recompressed for big screens.
+   The whole song plays over it, and the picture follows the song. */
+const width = Math.min(innerWidth, 1.6 * innerHeight) * (innerWidth >= 820 ? .56 : 1) * devicePixelRatio, saver = navigator.connection && navigator.connection.saveData;
+film.src = innerWidth < 820 || width < 700 || saver ? "a/film-small.mp4" : "a/film.mp4";
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (still) film.autoplay = false; else film.play().catch(() => {});
+const follow = () => {
+  if (song.paused || film.seeking || film.readyState < 2) return;
+  let off = song.currentTime % LOOP - film.currentTime; if (off > LOOP / 2) off -= LOOP; if (off < -LOOP / 2) off += LOOP;
+  if (Math.abs(off) > .35) { film.currentTime = (song.currentTime + .05) % LOOP; film.playbackRate = 1; }
+  else film.playbackRate = Math.abs(off) > .03 ? 1 + Math.max(-.08, Math.min(.08, off)) : 1;
+};
+setInterval(follow, 400);
+const listen = () => {
+  if (song.paused) { song.currentTime = 0; film.currentTime = 0; song.play().then(() => film.play()).catch(() => {}); track("Song"); }
+  else { song.pause(); film.playbackRate = 1; }
+};
+song.onplay = song.onpause = () => { sound.textContent = song.paused ? "Play it with sound" : "Turn the sound off"; };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) film.play().catch(() => {}); });
+sound.onclick = film.onclick = listen;
+
+/* phones can't run it, so sending the link comes first there */
+const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+if (phone) { $("send").className = "main"; $("download").className = "other"; $("get").prepend($("send")); }
+else $("send").hidden = true;
+$("send").onclick = async () => {
+  const url = "https://middeko.github.io/beat-datamosh/?from=phone";
+  track("SendToComputer");
+  if (navigator.share) { try { await navigator.share({ title: "beat-datamosh", url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); $("said").textContent = "Link copied. Paste it somewhere you can open on your computer."; }
+  catch { $("said").textContent = "On your computer, go to middeko.github.io/beat-datamosh"; }
+};
+
+/* counting */
+const memory = { get: () => { try { return localStorage.getItem("count"); } catch { return null; } }, set: (v) => { try { localStorage.setItem("count", v); } catch {} } };
+let counting = false;
+const group = ["editors", "music"].find((g) => g === new URLSearchParams(location.search).get("utm_content"));
+function track(name) { if (!counting) return; fbq("trackCustom", name); if (group) fbq("trackCustom", name + " " + group); }
+function start() {
+  if (!PIXEL_ID || counting) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("set", "autoConfig", false, PIXEL_ID); fbq("init", PIXEL_ID); fbq("track", "PageView");
+  counting = true; $("privacy").hidden = false; if (group) fbq("trackCustom", "Visit " + group);
+}
+$("yes").onclick = () => { memory.set("yes"); $("ask").hidden = true; start(); };
+$("no").onclick = () => { memory.set("no"); $("ask").hidden = true; };
+$("off").onclick = () => { memory.set("no"); location.reload(); };
+if (PIXEL_ID) {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "", choice = memory.get();
+  const mustAsk = /^(Europe|Atlantic)\//.test(zone) || !zone;
+  if (choice === "yes") start();
+  else if (choice !== "no" && !navigator.globalPrivacyControl) mustAsk ? $("ask").hidden = false : start();
+}
+$("download").addEventListener("click", () => { track("Download"); $("said").textContent = "Downloading. Open it and drop a video in."; });
+$("github").addEventListener("click", () => track("GitHub"));
+$("spotify").addEventListener("click", () => track("Spotify"));
+</script>
+</body>
+</html>
