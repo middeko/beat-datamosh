@@ -8,47 +8,78 @@
 <meta property="og:title" content="beat-datamosh">
 <meta property="og:description" content="A free datamosh tool for any video editing software.">
 <meta property="og:image" content="https://middeko.github.io/beat-datamosh/a/poster.jpg">
-<meta name="theme-color" content="#cbc9d6">
+<meta name="theme-color" content="#000000">
 <style>
-@font-face{font-family:"Redaction 50";src:url(a/redaction-50-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Redaction 10";src:url(a/redaction-10-latin-400-normal.woff2) format("woff2");font-display:swap}
-:root{--plastic:#cbc9d6;--bruise:#2d1a3f;--lip:#c1081a;--bone:#f3f1f6;--vein:#5f4b74}
+@font-face{font-family:"Jacquard 24";src:url(a/jacquard-24-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grenze;src:url(a/grenze-latin-400-normal.woff2) format("woff2");font-display:swap}
+/* Every color is sampled from the film: its black, wet plastic, concrete, the hair, the red paint. */
+:root{--black:#000;--soot:#201f23;--plastic:#e0e8f4;--concrete:#a3a8b4;--hair:#b5a3cc;--paint:#a80a1c}
 *{box-sizing:border-box;margin:0}
-body{background:var(--plastic);color:var(--bruise);font:400 1.125rem/1.5 "Redaction 10",Georgia,serif;-webkit-text-size-adjust:100%}
-main{display:grid;min-height:100svh}
+html{background:var(--black);color-scheme:dark}
+body{background:var(--black);color:var(--plastic);font:400 1.25rem/1.4 Grenze,Georgia,serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+button{border-radius:0}
+main{display:grid}
 .screen{background:#000;line-height:0}
 .screen video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:pointer}
-.text{padding:.75rem 1.25rem 3rem;max-width:38rem}
+.text{padding:.5rem 1.25rem 2.5rem}
+.hint{font:inherit;font-size:1.1rem;color:var(--concrete);background:none;border:0;padding:.4rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}
 .hint+.hint{margin-left:1.2rem}
 .hint[hidden]{display:none}
-.hint{font:inherit;font-size:1rem;color:var(--vein);background:none;border:0;padding:.4rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}
-h1{font:400 clamp(2rem,8.4vw,2.6rem)/1.02 "Redaction 50",Georgia,serif;letter-spacing:-.015em;margin:1.1rem 0 .7rem;text-wrap:balance}
+.hint:hover,.other:hover,.links a:hover,.fine a:hover{color:#fff}
+h1,h2,.name{font-family:"Jacquard 24",Georgia,serif;font-weight:400}
+h1{font-size:clamp(3.3rem,15.5vw,5.4rem);line-height:.78;margin:.9rem 0 1.1rem -.04em}
+h2{font-size:2.6rem;line-height:.9;margin:2.4rem 0 .7rem}
 .lead{max-width:30rem}
-.get{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin:1.4rem 0 .6rem}
-.main{display:inline-block;background:var(--lip);color:#fff;font:inherit;font-size:1.25rem;line-height:1.2;padding:.95rem 1.4rem 1rem;border:0;border-radius:0;text-decoration:none;cursor:pointer}
-.main:hover{background:#98000f}
+.get{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin:1.4rem 0 .4rem}
+.main{display:inline-block;background:var(--paint);color:#fff;font:inherit;font-size:1.45rem;line-height:1.2;padding:.9rem 1.5rem 1rem;border:0;text-decoration:none;cursor:pointer}
+.main:hover{background:#7d0412}
 .other,.links a,.fine a,.fine button{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;font:inherit;background:none;border:0;padding:.4rem 0;text-decoration-line:underline;cursor:pointer}
-.said{min-height:1.5em;color:var(--vein)}
-h2{font:400 1.5rem/1.2 "Redaction 50",Georgia,serif;margin:1.6rem 0 .5rem}
-ol{padding-left:1.3em}
-li{padding-left:.3em;margin:.25rem 0}
-.note{margin-top:.8rem;max-width:32rem}
-.links{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;margin-top:1.6rem}
-.fine{font-size:.95rem;color:var(--vein);margin-top:1.4rem;max-width:34rem}
+.said{min-height:1.4em;color:var(--hair)}
+ol{padding-left:1.2em;max-width:32rem}
+li{padding-left:.3em;margin:.3rem 0}
+li::marker{color:var(--hair)}
+.note{margin-top:.9rem;max-width:32rem;color:var(--concrete)}
+.note a{color:var(--plastic)}
+.see{padding:1.5rem 0 3rem}
+.top{display:flex;align-items:end;justify-content:space-between;gap:1rem;padding:0 1.25rem 1rem}
+.top h2{margin:0;font-size:clamp(3rem,9vw,7.5rem);line-height:.76;max-width:9em}
+.arrows{display:flex;flex:none}
+.arrows button{width:3.5rem;height:3.5rem;background:none;color:var(--plastic);border:0;padding:0;cursor:pointer}
+.arrows button:hover{color:#fff;background:var(--soot)}
+.arrows button[aria-disabled=true]{color:#55555c;background:none;cursor:default}
+.arrows svg{display:block;width:2.1rem;height:2.1rem;margin:auto;fill:currentColor;shape-rendering:crispEdges}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.25rem;padding:0 1.25rem;gap:1.25rem;scrollbar-width:none;list-style:none;max-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip li{flex:0 0 min(84vw,62rem);margin:0;padding:0;scroll-snap-align:start}
+.strip video,.strip img{display:block;width:100%;height:auto;aspect-ratio:1280/714;object-fit:cover;background:var(--soot)}
+.strip .app img{object-fit:contain}
+.name,.jump{text-transform:lowercase}
+.name{font-size:clamp(3rem,7vw,5rem);line-height:.8;margin:.9rem 0 .35rem}
+.why{color:var(--concrete)}
+.jump{display:flex;flex-wrap:wrap;gap:0 1.3rem;padding:1.6rem 1.25rem 0}
+.jump button{font:400 1.9rem/1 "Jacquard 24",Georgia,serif;color:var(--concrete);background:none;border:0;padding:.35rem 0;cursor:pointer}
+.jump button:hover{color:#fff}
+.jump [aria-current=true]{color:var(--plastic);text-decoration:underline;text-decoration-color:var(--paint);text-decoration-thickness:4px;text-underline-offset:.18em}
+footer{padding:0 1.25rem 3rem}
+.links{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}
+.fine{font-size:1.1rem;color:var(--concrete);margin-top:1rem;max-width:36rem}
 .fine button{padding:0}
 .fine summary{cursor:pointer;width:max-content;list-style:none}
 .fine summary::-webkit-details-marker{display:none}
-:focus-visible{outline:3px solid var(--bruise);outline-offset:3px}
-.ask{position:fixed;inset:auto 0 0 0;background:var(--bruise);color:var(--bone);padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center}
+:focus-visible{outline:3px solid var(--hair);outline-offset:3px}
+.ask{position:fixed;inset:auto 0 0 0;z-index:2;background:var(--plastic);color:#000;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;align-items:center}
 .ask[hidden]{display:none}
 .ask p{flex:1 1 16rem}
-.ask button{font:inherit;color:var(--bruise);background:var(--bone);border:0;padding:.6rem 1.1rem;cursor:pointer}
+.ask button{font:inherit;color:var(--plastic);background:#000;border:0;padding:.6rem 1.1rem;cursor:pointer}
 @media (min-width:820px){
- main{grid-template-columns:minmax(0,56vw) minmax(0,1fr)}
+ main{grid-template-columns:minmax(0,58vw) minmax(0,1fr);min-height:100svh}
  .screen{height:100svh;position:sticky;top:0;display:grid;align-items:center}
- .text{padding:clamp(2rem,9vh,6rem) clamp(2rem,5vw,5rem) 3rem;max-width:46rem}
- h1{font-size:clamp(2.2rem,3.5vw,3.6rem)}
+ .text{padding:clamp(1.5rem,6vh,4rem) clamp(1.5rem,3vw,3.5rem) 3rem}
+ h1{font-size:clamp(3.8rem,6.6vw,8.5rem)}
+ .top,.jump,footer{padding-left:clamp(1.5rem,3vw,3.5rem);padding-right:clamp(1.5rem,3vw,3.5rem)}
+ .strip{padding:0 clamp(1.5rem,3vw,3.5rem);scroll-padding:0 clamp(1.5rem,3vw,3.5rem)}
 }
+@media (prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -72,15 +103,37 @@ li{padding-left:.3em;margin:.25rem 0}
 <li>Pick how it melts and move the sliders.</li>
 <li>Pick a folder and export. You get a normal mp4 for any editor.</li>
 </ol>
+<p class="note">It also runs inside <a href="https://github.com/middeko/beat-datamosh#after-effects-add-on-windows">After Effects</a> and <a href="https://github.com/middeko/beat-datamosh#vegas-pro-add-on">VEGAS Pro</a>.</p>
 <p class="note">The first time, it downloads about 114 MB that it needs to run. If Windows says it protected your PC, click More info, then Run anyway. It says that because the app isn't signed.</p>
+</div>
+</main>
+<section class="see" aria-labelledby="ways">
+<div class="top"><h2 id="ways">twelve ways to misremember a shot</h2><div class="arrows"><button type="button" id="back" aria-label="Previous"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z"/></svg></button><button type="button" id="on" aria-label="Next"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 0h1v1h-1zM0 0h1v1h-1zM2 1h1v1h-1zM1 1h1v1h-1zM3 2h1v1h-1zM2 2h1v1h-1zM4 3h1v1h-1zM3 3h1v1h-1zM5 4h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM0 8h1v1h-1z"/></svg></button></div></div>
+<ul class="strip" id="strip" tabindex="0" aria-label="The app and its styles">
+<li class="app"><img src="a/app.png" width="1080" height="722" loading="lazy" alt="The app. A preview on the left. Sliders for style, melt, smear, block size and damage on the right."><h3 class="name">The app</h3><p class="why">Drop a video in, move the sliders, export</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/0.jpg" data-src="a/styles/0.mp4" width="1280" height="714" aria-label="The same shot melted with Linger"></video><h3 class="name">Linger</h3><p class="why">One moment repeats and can't let go</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/1.jpg" data-src="a/styles/1.mp4" width="1280" height="714" aria-label="The same shot melted with Drown"></video><h3 class="name">Drown</h3><p class="why">Sinks one way, a new way each beat</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/2.jpg" data-src="a/styles/2.mp4" width="1280" height="714" aria-label="The same shot melted with Stammer"></video><h3 class="name">Stammer</h3><p class="why">Gets stuck on every movement</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/3.jpg" data-src="a/styles/3.mp4" width="1280" height="714" aria-label="The same shot melted with Relapse"></video><h3 class="name">Relapse</h3><p class="why">One beat repeats, twice as fast each time</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/4.jpg" data-src="a/styles/4.mp4" width="1280" height="714" aria-label="The same shot melted with Undertow"></video><h3 class="name">Undertow</h3><p class="why">What just happened, pulled backwards</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/5.jpg" data-src="a/styles/5.mp4" width="1280" height="714" aria-label="The same shot melted with Haunt"></video><h3 class="name">Haunt</h3><p class="why">Moved by how this part began</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/6.jpg" data-src="a/styles/6.mp4" width="1280" height="714" aria-label="The same shot melted with Omen"></video><h3 class="name">Omen</h3><p class="why">Moved by what comes after the melt</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/7.jpg" data-src="a/styles/7.mp4" width="1280" height="714" aria-label="The same shot melted with Hurry"></video><h3 class="name">Hurry</h3><p class="why">Rushes ahead of itself</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/8.jpg" data-src="a/styles/8.mp4" width="1280" height="714" aria-label="The same shot melted with Scatter"></video><h3 class="name">Scatter</h3><p class="why">Remembers it all in the wrong order</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/9.jpg" data-src="a/styles/9.mp4" width="1280" height="714" aria-label="The same shot melted with Pulse"></video><h3 class="name">Pulse</h3><p class="why">Slips on the beat, then recovers</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/10.jpg" data-src="a/styles/10.mp4" width="1280" height="714" aria-label="The same shot melted with Tide"></video><h3 class="name">Tide</h3><p class="why">Two beats forward, two beats back</p></li>
+<li><video muted loop playsinline preload="none" poster="a/styles/11.jpg" data-src="a/styles/11.mp4" width="1280" height="714" aria-label="The same shot melted with Crowd"></video><h3 class="name">Crowd</h3><p class="why">Two memories fighting for one picture</p></li>
+</ul>
+<div class="jump" id="jump"></div>
+</section>
+<footer>
 <p class="links">
 <a id="github" href="https://github.com/middeko/beat-datamosh">Read the code on GitHub</a>
 <a id="spotify" href="https://open.spotify.com/track/5wqYh09OdgJXqqejeXaqPo">Play SAMEWAY on Spotify</a>
 </p>
 <p class="fine">Made by <a href="https://www.instagram.com/middeko/">middeko</a>. The song is NEVERLETYOUGO, co prod kiiliiiin. Footage from Dysphoria, a short film by <a href="https://www.instagram.com/viszol.00/">viszol.00</a>.</p>
 <details class="fine" id="privacy" hidden><summary>Privacy</summary>A Meta pixel counts visits and downloads here. <button type="button" id="off">Turn it off</button></details>
-</div>
-</main>
+</footer>
 <div class="ask" id="ask" hidden role="region" aria-label="Tracking choice">
 <p>Can this page use a Meta pixel to count visits and downloads from ads?</p>
 <button type="button" id="yes">Yes, count me</button><button type="button" id="no">No</button>
@@ -135,6 +188,22 @@ $("send").onclick = async () => {
 };
 
 /* counting */
+const strip = $("strip"), slides = [...strip.children]; let at = 0;
+const near = matchMedia("(prefers-reduced-motion: no-preference)").matches ? "smooth" : "auto";
+const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); strip.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: near }); };
+const jumps = slides.map((s, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s.querySelector(".name").textContent; b.onclick = () => { go(i); if (i) track("Style"); }; $("jump").append(b); return b; });
+const mark = () => {
+  const end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4, x = strip.scrollLeft;
+  at = end ? slides.length - 1 : slides.reduce((best, s, i) => Math.abs(s.offsetLeft - slides[0].offsetLeft - x) < Math.abs(slides[best].offsetLeft - slides[0].offsetLeft - x) ? i : best, 0);
+  jumps.forEach((b, i) => b.setAttribute("aria-current", i === at)); $("back").setAttribute("aria-disabled", at === 0); $("on").setAttribute("aria-disabled", at === slides.length - 1);
+};
+$("back").onclick = () => go(at - 1); $("on").onclick = () => go(at + 1);
+strip.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at + d); } });
+strip.addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark();
+/* Each clip loads and plays only while it's on screen. */
+const watch = new IntersectionObserver((list) => { for (const e of list) { const v = e.target; clearTimeout(v.wait); if (e.isIntersecting) v.wait = setTimeout(() => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }, 250); else if (v.src) v.pause(); } }, { threshold: .35 });
+for (const v of strip.querySelectorAll("video")) watch.observe(v);
+
 const memory = { get: () => { try { return localStorage.getItem("count"); } catch { return null; } }, set: (v) => { try { localStorage.setItem("count", v); } catch {} } };
 let counting = false;
 const group = ["editors", "music"].find((g) => g === new URLSearchParams(location.search).get("utm_content"));
