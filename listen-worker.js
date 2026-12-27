@@ -1,0 +1,27 @@
+/* Finds the tempo and the first beat of a song. The same method as the app. */
+"use strict";
+const RATE = 11025, N = 512, HOP = 64, mean = (a) => { let s = 0; for (const v of a) s += v; return s / a.length; }, max = (a) => { let m = -Infinity; for (const v of a) if (v > m) m = v; return m; };
+function fft(re, im) {
+  const n = re.length; for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { const t = re[i]; re[i] = re[j]; re[j] = t; } }
+  for (let len = 2; len <= n; len <<= 1) { const a = -2 * Math.PI / len; for (let k = 0; k < len / 2; k++) { const c = Math.cos(a * k), s = Math.sin(a * k); for (let i = k; i < n; i += len) { const q = i + len / 2, r = re[q] * c - im[q] * s, m = re[q] * s + im[q] * c; re[q] = re[i] - r; im[q] = im[i] - m; re[i] += r; im[i] += m; } } }
+}
+function sharpen(a) { const w = 18, sum = new Float64Array(a.length + 1); for (let i = 0; i < a.length; i++) sum[i + 1] = sum[i] + a[i]; return a.map((v, i) => { const p = Math.max(0, i - w), q = Math.min(a.length, i + w + 1); return Math.max(0, v - (sum[q] - sum[p]) / (q - p)); }); }
+function correlate(a, lags) { const m = mean(a), o = new Float64Array(lags); for (let l = 1; l < lags; l++) { let s = 0; for (let i = l; i < a.length; i++) s += (a[i] - m) * (a[i - l] - m); o[l] = Math.max(0, s / (a.length - l)); } return o; }
+const at = (a, i) => { const k = Math.floor(i); return k + 2 >= a.length || k < 1 ? 0 : Math.max(a[k], a[k + 1], a[k + 2] * .9); };
+function comb(a, beat) { const bins = new Float64Array(Math.ceil(beat) + 1), n = Math.floor(a.length / beat); for (let p = 0; p < beat; p++) { let s = 0; for (let i = 0; i < n; i++) { const k = Math.floor(p + i * beat); if (k < a.length) s += Math.min(a[k], 12); } bins[p] = s / n; } const top = max(bins), m = bins.indexOf(top); return [bins[m] + .5 * (bins[Math.max(0, m - 1)] + bins[Math.min(bins.length - 1, m + 1)]), m]; }
+function hear(x) {
+  const n = Math.floor((x.length - N) / HOP); if (n < 6 * RATE / HOP) return null; const step = HOP / RATE, flux = new Float64Array(n), low = new Float64Array(n), loud = new Float64Array(n), last = new Float64Array(N / 2), re = new Float64Array(N), im = new Float64Array(N), win = Float64Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N));
+  for (let t = 0; t < n; t++) { for (let i = 0; i < N; i++) { re[i] = x[t * HOP + i] * win[i]; im[i] = 0; } fft(re, im); for (let k = 1; k < N / 2; k++) { const p = Math.hypot(re[k], im[k]), m = Math.log(1 + 10 * p), d = m - last[k]; last[k] = m; loud[t] += p * p; if (d > 0) { flux[t] += d; if (k <= 6) low[t] += d; } } }
+  if (max(loud) < 1e-6) return null; const on = sharpen(flux), kick = sharpen(low), om = mean(on) + 1e-9, km = mean(kick) + 1e-9; for (let t = 0; t < n; t++) { kick[t] /= km; on[t] = on[t] / om + kick[t]; }
+  let best = 0, bpm = 0, total = 0, tried = 0; const ac = correlate(on, Math.floor(4.2 * 60 / 65 / step) + 2);
+  for (let b = 65; b <= 200; b += .25) { const lag = 60 / b / step, l = Math.log2(b / 135), s = (at(ac, lag) + .8 * at(ac, 2 * lag) + .9 * at(ac, 4 * lag) + .3 * at(ac, lag / 2)) * Math.exp(-l * l / (2 * .55 * .55)); total += s; tried++; if (s > best) { best = s; bpm = b; } }
+  let score = -1, phase = 0; for (const width of [1, .06]) { const centre = bpm; score = -1; for (let b = centre - width; b <= centre + width + 1e-9; b += width / 25) { const [s, p] = comb(on, 60 / b / step); if (s > score) { score = s; bpm = b; phase = p; } } }
+  const whole = Math.round(bpm); if (Math.abs(bpm - whole) < .04) bpm = whole; else if (Math.abs(bpm - whole) < .12) { const [s, p] = comb(on, 60 / whole / step); if (s > score * .97) { bpm = whole; phase = p; } }
+  const beat = 60 / bpm / step, beats = Math.floor((n - phase) / beat), e = new Float64Array(beats), bass = new Float64Array(beats), bar = [0, 0, 0, 0];
+  for (let i = 0; i < beats; i++) { const a = Math.floor(phase + i * beat), z = Math.min(n, Math.floor(phase + (i + 1) * beat)); for (let t = Math.max(0, a); t < z; t++) { e[i] += loud[t]; bass[i] += kick[t]; } let k = 0; for (let t = Math.max(0, a - 4); t <= Math.min(n - 1, a + 4); t++) k = Math.max(k, kick[t]); bar[i % 4] += k; }
+  const top = (a) => [...a].sort((p, q) => p - q)[Math.floor(a.length * .9)] + 1e-9, et = top(e), bt = top(bass), power = Array.from(e, (v, i) => Math.sqrt(Math.min(1.5, v / et)) + .7 * Math.min(1.5, bass[i] / bt)), ahead = beats < 4 ? [] : power.map((_, i) => mean(power.slice(i, i + 32))), most = max(ahead.slice(0, Math.max(1, beats - 15))) + 1e-9;
+  let one = bar.indexOf(max(bar)), all = 0, jump = 0, drop = -1; for (let c = 0; c < 4; c++) for (let i = c; i + 16 <= beats; i += 4) { if (i < 16) continue; const j = ahead[i] - mean(power.slice(i - 16, i)) + .3 * (power[i] - power[i - 1]) + .15 * (mean(power.slice(i, i + 4)) - mean(power.slice(i - 4, i))), v = j * Math.pow(Math.min(1, ahead[i] / most), 4) * (.6 + .4 * bar[c] / max(bar)); if (v > all) { all = v; jump = j; drop = i; } }
+  if (jump > .3) one = drop % 4; const sure = best / (total / tried + 1e-9); if (sure < 2.8 && Math.min(...bar) > .85 * max(bar)) return null;
+  let first = (phase + one * beat) * step + N / 2 / RATE; while (first - 4 * beat * step > -.03) first -= 4 * beat * step; return { bpm: Math.round(bpm * 100) / 100, first: Math.max(0, first) };
+}
+onmessage = (e) => { let h = null; try { h = hear(e.data); } catch {} postMessage(h); };

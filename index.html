@@ -70,6 +70,28 @@ footer{padding:0 1.25rem 3rem}
 .ask[hidden]{display:none}
 .ask p{flex:1 1 16rem}
 .ask button{font:inherit;color:var(--plastic);background:#000;border:0;padding:.6rem 1.1rem;cursor:pointer}
+dialog{border:0;padding:1rem 1.25rem 2.5rem;background:#000;color:var(--plastic);width:100vw;height:100dvh;max-width:none;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000}
+dialog>*{max-width:62rem;margin-left:auto;margin-right:auto}
+.now{display:flex;gap:.2rem 1rem;align-items:center;line-height:1.1}
+.now p{flex:1}.now img{width:3.5rem;height:3.5rem;object-fit:contain}
+.now .other{padding:.2rem 0}dialog .note{max-width:62rem}#title{text-transform:lowercase;font:400 1.9rem/1 "Jacquard 24",Georgia,serif}
+dialog h2{font-size:clamp(3rem,9vw,5rem);line-height:.8;margin-top:1.6rem;margin-bottom:1.2rem}
+.drop{display:grid;place-content:center;justify-items:center;text-align:center;gap:.4rem;min-height:15rem;padding:1.5rem;background:var(--soot);color:var(--concrete);cursor:pointer;position:relative}
+.drop:hover,.drop:focus-within{background:#2b2a2f}.drop:focus-within{outline:3px solid var(--hair);outline-offset:3px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.big{font:400 2.4rem/1 "Jacquard 24",Georgia,serif;color:var(--plastic)}
+.on .drop{display:none}
+.stage{background:var(--soot);display:grid;place-items:center}
+.stage canvas{display:block;max-width:100%;max-height:58vh;width:auto;height:auto}
+.keys{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;margin:1rem 0 .6rem}
+.ways{display:flex;flex-wrap:wrap;gap:0 1.3rem;margin-bottom:1rem}
+.ways button{font:400 1.9rem/1 "Jacquard 24",Georgia,serif;text-transform:lowercase;color:var(--concrete);background:none;border:0;padding:.35rem 0;cursor:pointer}
+.ways button:hover{color:#fff}.ways [aria-pressed=true]{color:var(--plastic);text-decoration:underline;text-decoration-color:var(--paint);text-decoration-thickness:4px;text-underline-offset:.18em}
+.turns{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem 2rem}
+.turns label{display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.turns output{color:var(--concrete)}.turns input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--paint);height:2rem;cursor:pointer}
+.turns input[type=number]{font:inherit;font-size:1.6rem;width:7rem;background:var(--soot);color:var(--plastic);border:0;padding:.3rem .6rem}
 @media (min-width:820px){
  main{grid-template-columns:minmax(0,58vw) minmax(0,1fr);min-height:100svh}
  .screen{height:100svh;position:sticky;top:0;display:grid;align-items:center}
@@ -95,6 +117,7 @@ footer{padding:0 1.25rem 3rem}
 <a class="main" id="download" href="https://github.com/middeko/beat-datamosh/raw/main/Datamosh.exe">Download for Windows</a>
 <a class="other" id="mac" href="https://github.com/middeko/beat-datamosh/raw/main/Datamosh-Mac-Apple.zip">Download for Mac</a>
 <a class="other" id="intel" href="https://github.com/middeko/beat-datamosh/raw/main/Datamosh-Mac-Intel.zip" hidden>Older Intel Mac</a>
+<button class="other" id="web" type="button">Mosh one in your browser</button>
 <button class="other" id="send" type="button">Send it to my computer</button>
 </div>
 <p class="said" id="said" role="status"></p>
@@ -134,6 +157,27 @@ footer{padding:0 1.25rem 3rem}
 <p class="fine">Made by <a href="https://www.instagram.com/middeko/">middeko</a>. The song is NEVERLETYOUGO, co prod kiiliiiin. Footage from Dysphoria, a short film by <a href="https://www.instagram.com/viszol.00/">viszol.00</a>.</p>
 <details class="fine" id="privacy" hidden><summary>Privacy</summary>A Meta pixel counts visits and downloads here. <button type="button" id="off">Turn it off</button></details>
 </footer>
+<dialog id="mosher" aria-labelledby="moshname">
+<div class="now"><img id="cover" src="a/middeko.png" alt="" width="56" height="56"><p><span id="title">middeko</span><br><a class="other" id="artist" href="https://open.spotify.com/artist/6eRXVe0pLepek07oUikflN" target="_blank" rel="noopener">Open my artist page</a></p><button class="other" id="hush" type="button">Pause</button><button class="other" id="leave" type="button">Close</button></div>
+<h2 id="moshname">mosh one here</h2>
+<label class="drop" id="well"><input type="file" id="pick" accept="video/*,.mkv"><span class="big">drop a video here</span><span>or choose one. It stays on your device, nothing gets uploaded.</span></label>
+<div id="made" hidden>
+<div class="stage"><canvas id="moshed" width="960" height="540" aria-label="Your video, datamoshed"></canvas></div>
+<div class="keys"><button class="main" id="export" type="button">Save the video</button> <button class="other" id="roll" type="button">Pause</button> <label class="other" for="pick">Choose another video</label> <a class="other" id="save" href="#" hidden>Download it again</a></div>
+<div class="ways" id="ways9" role="group" aria-label="Style"></div>
+<div class="turns">
+<label>bpm <input type="number" id="bpm" min="40" max="300" step="0.01" value="148"></label>
+<label>melts every <output id="every-is"></output><input type="range" id="every" min="0" max="3" value="2"></label>
+<label>melt lasts <output id="melt-is"></output><input type="range" id="melt" min="0" max="5" value="2"></label>
+<label>melt movement <output id="loop-is"></output><input type="range" id="loop" min="2" max="24" value="8"></label>
+<label>cuts that smear <output id="smear-is"></output><input type="range" id="smear" min="0" max="10" value="10"></label>
+<label>damage <output id="damage-is"></output><input type="range" id="damage" min="0" max="10" value="0"></label>
+</div>
+</div>
+<p class="said" id="state" role="status"></p>
+<p class="note" id="more">This one is quick. The app has all twelve styles, finds the drop and exports in full quality.</p>
+<video id="source" playsinline hidden></video><audio id="tune" loop preload="none"></audio>
+</dialog>
 <div class="ask" id="ask" hidden role="region" aria-label="Tracking choice">
 <p>Can this page use a Meta pixel to count visits and downloads from ads?</p>
 <button type="button" id="yes">Yes, count me</button><button type="button" id="no">No</button>
@@ -229,6 +273,9 @@ if (PIXEL_ID) {
 }
 $("download").addEventListener("click", () => { track("Download"); $("said").textContent = "Downloading. Open it and drop a video in."; });
 for (const id of ["mac", "intel"]) $(id).addEventListener("click", () => { track("Download"); $("said").textContent = "Downloading. Unzip it and move it to Applications."; });
+/* The browser version. Opening it puts my artist page up and plays my newest song. */
+const load = () => import("./mosh.js"); let mosher; $("web").addEventListener("pointerenter", () => { mosher = mosher || load(); }, { once: true }); load().then((m) => { mosher = m; }).catch(() => {});
+$("web").onclick = async () => { const m = mosher && mosher.open ? mosher : await load(); stopped = true; film.pause(); song.pause(); label(); started = true; m.open(track); };
 $("github").addEventListener("click", () => track("GitHub"));
 $("spotify").addEventListener("click", () => track("Spotify"));
 begin();
