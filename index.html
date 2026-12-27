@@ -19,6 +19,7 @@ main{display:grid;min-height:100svh}
 .screen{background:#000;line-height:0}
 .screen video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:pointer}
 .text{padding:.75rem 1.25rem 3rem;max-width:38rem}
+.hint+.hint{margin-left:1.2rem}
 .hint{font:inherit;font-size:1rem;color:var(--vein);background:none;border:0;padding:.4rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}
 h1{font:400 clamp(2rem,8.4vw,2.6rem)/1.02 "Redaction 50",Georgia,serif;letter-spacing:-.015em;margin:1.1rem 0 .7rem;text-wrap:balance}
 .lead{max-width:30rem}
@@ -54,7 +55,7 @@ li{padding-left:.3em;margin:.25rem 0}
 <audio id="song" src="a/song.m4a" loop preload="none"></audio>
 </div>
 <div class="text">
-<button class="hint" id="sound" type="button">Play it with sound</button>
+<button class="hint" id="sound" type="button">Play it with sound</button> <button class="hint" id="pause" type="button">Pause</button>
 <h1>i made a free datamosh tool for any video editing software</h1>
 <p class="lead">Drag any video onto it and it finds the beat, or type your bpm. It matches the footage to the song.</p>
 <div class="get" id="get">
@@ -90,8 +91,12 @@ const film = $("film"), song = $("song"), sound = $("sound"), LOOP = 32.4324;
    The whole song plays over it, and the picture follows the song. */
 const width = Math.min(innerWidth, 1.6 * innerHeight) * (innerWidth >= 820 ? .56 : 1) * devicePixelRatio, saver = navigator.connection && navigator.connection.saveData;
 film.src = innerWidth < 820 || width < 700 || saver ? "a/film-small.mp4" : "a/film.mp4";
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (still) film.autoplay = false; else film.play().catch(() => {});
+let stopped = false;
+const roll = () => { if (!stopped && film.paused) film.play().catch(() => {}); };
+roll(); film.addEventListener("canplay", roll); addEventListener("pageshow", roll);
+for (const e of ["touchstart", "pointerdown", "scroll", "keydown"]) addEventListener(e, roll, { passive: true, once: true }); // low power phones only allow it after a touch
+const stop = $("pause");
+stop.onclick = () => { stopped = !stopped; if (stopped) { film.pause(); song.pause(); } else roll(); stop.textContent = stopped ? "Play" : "Pause"; };
 const follow = () => {
   if (song.paused || film.seeking || film.readyState < 2) return;
   let off = song.currentTime % LOOP - film.currentTime; if (off > LOOP / 2) off -= LOOP; if (off < -LOOP / 2) off += LOOP;
@@ -100,11 +105,11 @@ const follow = () => {
 };
 setInterval(follow, 400);
 const listen = () => {
-  if (song.paused) { song.currentTime = 0; film.currentTime = 0; song.play().then(() => film.play()).catch(() => {}); track("Song"); }
+  if (song.paused) { stopped = false; stop.textContent = "Pause"; song.currentTime = 0; film.currentTime = 0; song.play().then(() => film.play()).catch(() => {}); track("Song"); }
   else { song.pause(); film.playbackRate = 1; }
 };
 song.onplay = song.onpause = () => { sound.textContent = song.paused ? "Play it with sound" : "Turn the sound off"; };
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) film.play().catch(() => {}); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) roll(); });
 sound.onclick = film.onclick = listen;
 
 /* phones can't run it, so sending the link comes first there */
