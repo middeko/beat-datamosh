@@ -52,7 +52,6 @@ li::marker{color:var(--hair)}
 .strip::-webkit-scrollbar{display:none}
 .strip li{flex:0 0 min(84vw,62rem);margin:0;padding:0;scroll-snap-align:start}
 .strip video,.strip img{display:block;width:100%;height:auto;aspect-ratio:1280/714;object-fit:cover;background:var(--soot)}
-.strip .app img{object-fit:contain}
 .name,.jump{text-transform:lowercase}
 .name{font-size:clamp(3rem,7vw,5rem);line-height:.8;margin:.9rem 0 .35rem}
 .jump{display:flex;flex-wrap:wrap;gap:0 1.3rem;padding:1.6rem 1.25rem 0}
@@ -107,9 +106,8 @@ footer{padding:0 1.25rem 3rem}
 </div>
 </main>
 <section class="see" aria-labelledby="ways">
-<div class="top"><h2 id="ways">twelve ways to misremember a shot</h2><div class="arrows"><button type="button" id="back" aria-label="Previous"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z"/></svg></button><button type="button" id="on" aria-label="Next"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 0h1v1h-1zM0 0h1v1h-1zM2 1h1v1h-1zM1 1h1v1h-1zM3 2h1v1h-1zM2 2h1v1h-1zM4 3h1v1h-1zM3 3h1v1h-1zM5 4h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM0 8h1v1h-1z"/></svg></button></div></div>
-<ul class="strip" id="strip" tabindex="0" aria-label="The app and its styles">
-<li class="app"><img src="a/app.png" width="1080" height="722" loading="lazy" alt="The app. A preview on the left. Sliders for style, melt, smear, block size and damage on the right."><h3 class="name">The app</h3></li>
+<div class="top"><h2 id="ways">twelve ways to manipulate a shot</h2><div class="arrows"><button type="button" id="back" aria-label="Previous"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z"/></svg></button><button type="button" id="on" aria-label="Next"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 0h1v1h-1zM0 0h1v1h-1zM2 1h1v1h-1zM1 1h1v1h-1zM3 2h1v1h-1zM2 2h1v1h-1zM4 3h1v1h-1zM3 3h1v1h-1zM5 4h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM3 5h1v1h-1zM3 6h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM0 8h1v1h-1z"/></svg></button></div></div>
+<ul class="strip" id="strip" tabindex="0" aria-label="The styles">
 <li><video muted loop playsinline preload="none" poster="a/styles/0.jpg" data-src="a/styles/0.mp4" width="1280" height="714" aria-label="The same shot melted with Linger"></video><h3 class="name">Linger</h3></li>
 <li><video muted loop playsinline preload="none" poster="a/styles/1.jpg" data-src="a/styles/1.mp4" width="1280" height="714" aria-label="The same shot melted with Drown"></video><h3 class="name">Drown</h3></li>
 <li><video muted loop playsinline preload="none" poster="a/styles/2.jpg" data-src="a/styles/2.mp4" width="1280" height="714" aria-label="The same shot melted with Stammer"></video><h3 class="name">Stammer</h3></li>
@@ -190,7 +188,7 @@ $("send").onclick = async () => {
 const strip = $("strip"), slides = [...strip.children]; let at = 0;
 const near = matchMedia("(prefers-reduced-motion: no-preference)").matches ? "smooth" : "auto";
 const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); strip.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: near }); };
-const jumps = slides.map((s, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s.querySelector(".name").textContent; b.onclick = () => { go(i); if (i) track("Style"); }; $("jump").append(b); return b; });
+const jumps = slides.map((s, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s.querySelector(".name").textContent; b.onclick = () => { go(i); track("Style"); }; $("jump").append(b); return b; });
 const mark = () => {
   const end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4, x = strip.scrollLeft;
   at = end ? slides.length - 1 : slides.reduce((best, s, i) => Math.abs(s.offsetLeft - slides[0].offsetLeft - x) < Math.abs(slides[best].offsetLeft - slides[0].offsetLeft - x) ? i : best, 0);
