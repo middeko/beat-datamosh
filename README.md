@@ -17,7 +17,7 @@ Datamosh any video in time with your song. Drag a video onto the icon, type the 
 
 ## Get it (Windows)
 
-**[Download Datamosh.exe](https://github.com/middeko/beat-datamosh/raw/main/Datamosh.exe)**
+**[Download Datamosh.exe](https://github.com/middeko/beat-datamosh/releases/latest/download/Datamosh.exe)**
 
 ![The app](app/screenshot.png)
 
@@ -36,7 +36,7 @@ If Windows says it protected your PC, click **More info**, then **Run anyway**. 
 
 ## Get it (Mac)
 
-**[Download for Apple chips](https://github.com/middeko/beat-datamosh/raw/main/Datamosh-Mac-Apple.zip)** or **[for Intel](https://github.com/middeko/beat-datamosh/raw/main/Datamosh-Mac-Intel.zip)**
+**[Download for Apple chips](https://github.com/middeko/beat-datamosh/releases/latest/download/Datamosh-Mac-Apple.zip)** or **[for Intel](https://github.com/middeko/beat-datamosh/releases/latest/download/Datamosh-Mac-Intel.zip)**
 
 1. Unzip it, move **Datamosh** to Applications and open it
 2. Your Mac will block it the first time, because the app isn't notarized by Apple. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
