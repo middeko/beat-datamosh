@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Datamosh
+Exec=datamosh
+Type=Application
+Icon=org.middeko.Datamosh
+Terminal=false
+Categories=AudioVideo;Video;Utility;

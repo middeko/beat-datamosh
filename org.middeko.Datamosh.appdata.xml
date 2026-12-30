@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component type="desktop-application">
+  <id>org.middeko.Datamosh</id>
+  <name>Datamosh</name>
+  <summary>Beat‑synced video moshing</summary>
+  <description>
+    <p>Datamosh any video in time with your song. Drag a video onto the icon, type the BPM, get a new moshed file.</p>
+  </description>
+  <releases>
+    <release version="1.0">
+      <description>Initial release</description>
+      <commit>git+file://</commit>
+      <date>2026-12-28</date>
+    </release>
+  </releases>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <url type="homepage">https://middeko.github.io/beat-datamosh/</url>
+</component>

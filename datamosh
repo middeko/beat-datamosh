@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /app/bin/node /app/lib/datamosh.mjs "$@"
